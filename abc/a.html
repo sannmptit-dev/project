@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ogani Footer - Chống Xung Đột & Nằm Dưới Đáy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* CSS reset cơ bản */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* =========================================
+           PHÉP THUẬT ĐẨY FOOTER XUỐNG ĐÁY
+           ========================================= */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Ép body cao bằng 100% màn hình */
+            background-color: #fff;
+            color: #1c1c1c;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        /* Thằng này sẽ phình to ra để đẩy footer xuống */
+        .main-content {
+            flex: 1; 
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* =========================================
+           BẮT ĐẦU KHU VỰC CSS CỦA OGANI FOOTER
+           ========================================= */
+        #ogani-main-footer {
+            background-color: #f3f6fa;
+            padding: 10px 0 0px; 
+            border-top: 1px solid #e6e6e6;
+            width: 100%;
+        }
+
+        #ogani-main-footer a {
+            text-decoration: none;
+            color: #1c1c1c;
+            transition: color 0.3s;
+        }
+
+        #ogani-main-footer a:hover { color: #7fad39; }
+        #ogani-main-footer ul { list-style: none; }
+
+        #ogani-footer-container {
+            max-width: 1000px; 
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        #ogani-footer-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start; 
+        }
+
+        /* Cột 1 */
+        #ogani-info-col { width: 28%; margin-bottom: 20px; }
+        #ogani-info-col .footer-logo { margin-bottom: 15px; }
+        #ogani-info-col .logo-text {
+            font-size: 26px; 
+            font-weight: 800;
+            color: #1c1c1c;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+        }
+        #ogani-info-col .logo-icon {
+            color: #7fad39;
+            font-size: 20px; 
+            margin-right: 5px;
+            position: relative;
+            top: -3px;
+        }
+        #ogani-info-col ul li {
+            color: #1c1c1c;
+            line-height: 24px; 
+            font-size: 13px;
+        }
+
+        /* Cột 2 */
+        #ogani-links-col { width: 38%; margin-bottom: 20px; }
+        #ogani-links-col h6 {
+            color: #1c1c1c;
+            font-size: 15px; 
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        #ogani-links-col .widget-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px; 
+            font-size: 10px;
+        }
+        #ogani-links-col .widget-links li { line-height: 12px; }
+
+        /* Cột 3 */
+        #ogani-newsletter-col { width: 30%; margin-bottom: 20px; }
+        #ogani-newsletter-col h6 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        #ogani-newsletter-col p {
+            margin-bottom: 15px;
+            line-height: 1.4;
+            font-size: 13px;
+        }
+        
+        #ogani-subscribe-form {
+            display: flex;
+            margin-bottom: 20px;
+            height: 38px; 
+        }
+        #ogani-subscribe-form input {
+            flex-grow: 1;
+            padding-left: 15px;
+            font-size: 13px;
+            border: 1px solid #ededed;
+            border-right: none;
+            outline: none;
+        }
+        #ogani-subscribe-form button {
+            font-size: 12px; 
+            font-weight: 800;
+            padding: 0 15px; 
+            background: #7fad39;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        
+        #ogani-social-icons {
+            display: flex;
+            gap: 10px; 
+        }
+        #ogani-social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 32px; 
+            width: 32px;
+            font-size: 14px; 
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid #ededed;
+            color: #1c1c1c;
+        }
+        #ogani-social-icons a:hover {
+            background: #7fad39;
+            color: white;
+            border-color: #7fad39;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="main-content">
+        <h1>Nội dung trang web</h1>
+        <p>Phần này tuy ngắn nhưng sẽ tự phình to ra để ép Footer xuống tận đáy!</p>
+    </div>
+
+    <footer id="ogani-main-footer">
+        <div id="ogani-footer-container">
+            <div id="ogani-footer-row">
+                
+                <div id="ogani-info-col" class="footer-about">
+                    <div class="footer-logo">
+                        <a href="#" class="logo-text">
+                            <span class="logo-icon"><i class="fa-solid fa-leaf"></i></span>
+                            OGANI
+                        </a>
+                    </div>
+                    <ul>
+                        <li>Address: 60-49 Road 11378 New York</li>
+                        <li>Phone: +65 11.188.888</li>
+                        <li>Email: hello@colorlib.com</li>
+                    </ul>
+                </div>
+
+                <div id="ogani-links-col" class="footer-widget">
+                    <h6>Useful Links</h6>
+                    <ul class="widget-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Who We Are</a></li>
+                        <li><a href="#">About Our Shop</a></li>
+                        <li><a href="#">Our Services</a></li>
+                        <li><a href="#">Secure Shopping</a></li>
+                        <li><a href="#">Projects</a></li>
+                        <li><a href="#">Delivery infomation</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Innovation</a></li>
+                        <li><a href="#">Our Sitemap</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                    </ul>
+                </div>
+
+                <div id="ogani-newsletter-col" class="footer-newsletter">
+                    <h6>Join Our Newsletter Now</h6>
+                    <p>Get E-mail updates about our latest shop.</p>
+                    
+                    <form id="ogani-subscribe-form" action="#">
+                        <input type="text" placeholder="Enter your mail">
+                        <button type="submit">SUBSCRIBE</button>
+                    </form>
+                    
+                    <div id="ogani-social-icons">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ogani Blog Page</title>
+    <link rel="stylesheet" href="a.html">
+    
+    <style>
+        /* =========================================
+           1. CSS CƠ BẢN (RESET)
+           ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1c1c1c;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: #1c1c1c;
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: #7fad39; /* Màu xanh chủ đạo Ogani */
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: 1170px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* =========================================
+           2. PHẦN BANNER TRÊN CÙNG (HERO SECTION)
+           ========================================= */
+        .breadcrumb-section {
+            /* Dùng ảnh nền có hình quả cà chua */
+            background-image: url('https://images.unsplash.com/photo-1592924357228-91a4daadcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Tạo lớp phủ màu tối nhẹ để chữ nổi bật hơn (nếu cần) */
+        .breadcrumb-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.2); /* Phủ đen mờ 20% */
+        }
+
+        .breadcrumb-text {
+            position: relative;
+            z-index: 1; /* Nổi lên trên lớp phủ */
+        }
+
+        .breadcrumb-text h2 {
+            font-size: 46px;
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .breadcrumb-option a, .breadcrumb-option span {
+            font-size: 16px;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .breadcrumb-option span {
+            font-weight: 400;
+        }
+
+        .breadcrumb-option a::after {
+            content: '-';
+            margin: 0 5px;
+        }
+
+        /* =========================================
+           3. BỐ CỤC CHÍNH (SIDEBAR & NỘI DUNG)
+           ========================================= */
+        .blog-section {
+            padding: 80px 0;
+        }
+
+        .blog-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px; /* Khoảng cách giữa Sidebar và Cột bài viết */
+        }
+
+        /* Cột Trái (Sidebar) */
+        .blog-sidebar {
+            width: 25%;
+        }
+
+        /* Cột Phải (Blog Content) */
+        .blog-content {
+            width: calc(75% - 40px);
+        }
+
+        /* =========================================
+           4. CHI TIẾT CỘT TRÁI (SIDEBAR)
+           ========================================= */
+        /* Thanh tìm kiếm */
+        .sidebar-search {
+            margin-bottom: 40px;
+        }
+
+        .sidebar-search form {
+            position: relative;
+            width: 100%;
+        }
+
+        .sidebar-search input {
+            width: 100%;
+            height: 46px;
+            border: 1px solid #e1e1e1;
+            border-radius: 25px; /* Bo tròn thanh tìm kiếm */
+            padding-left: 20px;
+            padding-right: 50px; /* Trừ chỗ cho nút bấm */
+            font-size: 15px;
+            outline: none;
+            color: #b2b2b2;
+        }
+
+        .sidebar-search button {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 50px;
+            background: transparent;
+            border: none;
+            color: #1c1c1c;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* Danh mục (Categories) */
+        .sidebar-categories h4 {
+            color: #1c1c1c;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .sidebar-categories ul li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar-categories ul li a {
+            font-size: 15px;
+            color: #666666;
+            display: block;
+        }
+
+        .sidebar-categories ul li a:hover {
+            color: #7fad39;
+        }
+
+        /* =========================================
+           5. CHI TIẾT CỘT PHẢI (DANH SÁCH BÀI VIẾT)
+           ========================================= */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Chia 2 cột bằng nhau */
+            gap: 30px 40px; /* Khoảng cách dọc 30px, ngang 40px */
+        }
+
+        .blog-item {
+            margin-bottom: 20px;
+        }
+
+        .blog-pic {
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .blog-pic img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover; /* Cắt ảnh đẹp không bị méo */
+        }
+
+        .blog-text {
+            padding-right: 15px;
+        }
+
+        /* Icon ngày tháng, bình luận */
+        .blog-text ul {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .blog-text ul li {
+            font-size: 14px;
+            color: #b2b2b2;
+        }
+
+        .blog-text ul li i {
+            margin-right: 5px;
+        }
+
+        /* Tiêu đề bài viết */
+        .blog-text h5 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .blog-text h5 a {
+            color: #1c1c1c;
+        }
+
+        .blog-text h5 a:hover {
+            color: #7fad39;
+        }
+
+        /* Đoạn tóm tắt */
+        .blog-text p {
+            font-size: 15px;
+            color: #666666;
+            margin-bottom: 20px;
+        }
+
+        /* Nút READ MORE */
+        .blog-btn {
+            display: inline-flex;
+            align-items: center;
+            font-size: 14px;
+            color: #1c1c1c;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            padding: 10px 25px;
+            border-radius: 25px; /* Bo tròn nút bấm */
+            border: 1px solid #ededed; /* Viền xám mờ */
+            transition: all 0.3s;
+        }
+
+        .blog-btn i {
+            margin-left: 5px;
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+
+        /* Hiệu ứng hover nút bấm */
+        .blog-btn:hover {
+            color: #ffffff;
+            background-color: #7fad39;
+            border-color: #7fad39;
+        }
+
+        .blog-btn:hover i {
+            transform: translateX(5px); /* Mũi tên dịch nhẹ sang phải */
+        }
+
+        /* =========================================
+           6. RESPONSIVE (Cho điện thoại & Máy tính bảng)
+           ========================================= */
+        @media (max-width: 991px) {
+            .blog-sidebar {
+                width: 100%;
+                margin-bottom: 40px;
+            }
+            .blog-content {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .blog-grid {
+                grid-template-columns: 1fr; /* 1 cột trên điện thoại */
+            }
+            .breadcrumb-text h2 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="breadcrumb-section">
+        <div class="container">
+            <div class="breadcrumb-text">
+                <h2>Blog</h2>
+                <div class="breadcrumb-option">
+                    <a href="#">Home</a>
+                    <span>Blog</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog-section">
+        <div class="container">
+            <div class="blog-layout">
+                
+                <div class="blog-sidebar">
+                    <div class="sidebar-search">
+                        <form action="#">
+                            <input type="text" placeholder="Search...">
+                            <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        </form>
+                    </div>
+
+                    <div class="sidebar-categories">
+                        <h4>Categories</h4>
+                        <ul>
+                            <li><a href="#">All</a></li>
+                            <li><a href="#">Beauty (20)</a></li>
+                            <li><a href="#">Food (5)</a></li>
+                            <li><a href="#">Life Style (9)</a></li>
+                            <li><a href="#">Travel (10)</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="blog-content">
+                    <div class="blog-grid">
+                        
+                        <div class="blog-item">
+                            <div class="blog-pic">
+                                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Đậu Hà Lan">
+                            </div>
+                            <div class="blog-text">
+                                <ul>
+                                    <li><i class="fa-regular fa-calendar"></i> May 4,2019</li>
+                                    <li><i class="fa-regular fa-comment"></i> 5</li>
+                                </ul>
+                                <h5><a href="#">6 ways to prepare breakfast for 30</a></h5>
+                                <p>Sed quia non numquam modi tempora indunt ut labore et dolore magnam aliquam quaerat</p>
+                                <a href="#" class="blog-btn">READ MORE <i class="fa-solid fa-arrow-right-long"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="blog-item">
+                            <div class="blog-pic">
+                                <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Trái cây">
+                            </div>
+                            <div class="blog-text">
+                                <ul>
+                                    <li><i class="fa-regular fa-calendar"></i> May 4,2019</li>
+                                    <li><i class="fa-regular fa-comment"></i> 5</li>
+                                </ul>
+                                <h5><a href="#">Visit the clean farm in the US</a></h5>
+                                <p>Sed quia non numquam modi tempora indunt ut labore et dolore magnam aliquam quaerat</p>
+                                <a href="#" class="blog-btn">READ MORE <i class="fa-solid fa-arrow-right-long"></i></a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+</body>
+</html>

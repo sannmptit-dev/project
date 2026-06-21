@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ogani Blog - Layout Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.5;
+            margin: 0;
+        }
+        
+        :root {
+            --primary-color-hai: #7fad39;
+            --text-color-hai: #1c1c1c;
+            --para-color-hai: #6f6f6f;
+            --bg-gray-hai: #f5f5f5;
+            --border-color-hai: #ebebeb;
+        }
+        * {
+            margin: 0;
+            box-sizing: border-box;
+            list-style: none;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        .header-hai {
+            max-width: 1170px;
+            margin: 0 auto;
+            display:flex;
+            height: 90px;
+            align-items: center;
+        }
+        .o1-hai {
+            width: calc(25% - 25px);
+            margin-right:25px;
+        }
+        .o2-hai {
+            display:flex;
+            width: 75%;
+        }
+        .menu-hai {
+            width: 70%;
+            font-weight: bold;
+        }
+        .menu-hai ul {
+            display: flex;
+            padding-left: 0;
+            gap: 30px;
+        }
+        .menu-hai ul li:nth-child(3){
+            transform: scale(1.2); 
+            color: #7fad39;
+        }
+        .menu-hai ul li:hover {
+            transform: scale(1.2); 
+            transition: transform 0.5s;
+            color: #7fad39;
+        }
+        .cart-hai {
+            width: 30%;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .icon-hai {
+            display: flex;
+            width: 60%;
+            padding-left: 10px; 
+            display: flex;
+            gap:10px;
+            justify-content: flex-end;
+        }
+        .icon-hai a:hover {
+            transform: scale(1.2); 
+            transition: transform 0.5s;
+            color: #7fad39;
+        }
+        .cart-price-hai {
+            width: 40%;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .container {
+            max-width: 1170px;
+           margin: 0 auto;
+        }
+        .phan-khung-nen {
+            background-image: url('https://images.unsplash.com/photo-1592924357228-91a4daadcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .phan-khung-nen::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .khung-nen-text {
+            position: relative;
+            z-index: 2;
+            color: #ffffff;
+        }
+
+        .khung-nen-text h2 {
+            font-size: 46px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .khung-nen-text span {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .phan-blog {
+            padding: 80px 0;
+        }
+
+        .blog-cuc-o-giua {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 26px;
+        }
+        .blog-content {
+            width: calc(75% );
+            background: #fafafa;
+            
+        }
+
+        .sidebar {
+            width: 20%;
+        }
+
+        .sidebar-tieu-de {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #1c1c1c;
+        }
+        .sidebar-tim-kiem {
+            margin-bottom: 40px;
+        }
+
+        .sidebar-tim-kiem form {
+            position: relative;
+            width: 100%;
+        }
+
+        .sidebar-tim-kiem input {
+            width: 100%;
+            height: 46px;
+            border: 1px solid #e1e1e1;
+            border-radius: 25px;
+            padding-left: 20px;
+            padding-right: 50px;
+            font-size: 15px;
+            color: #666;
+        }
+        .sidebar-tim-kiem button {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 50px;
+            font-size: 16px;
+            color: #1c1c1c;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .sidebar-danh-muc {
+            margin-bottom: 40px;
+        }
+
+        .sidebar-danh-muc ul li {
+            margin-bottom: 15px;
+        }
+
+
+        .sidebar-recent-news {
+            margin-bottom: 40px;
+        }
+
+        .recent-news-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .recent-news-pic {
+            width: 70px;
+            height: 70px;
+            flex-shrink: 0;
+            margin-right: 20px;
+        }
+
+        .recent-news-pic img {
+            width: 100%;
+            height: 100%;
+            border-radius: 5px;
+        }
+        .recent-news-text h6 {
+            font-size: 15px;
+            color: #1c1c1c;
+            font-weight: 700;
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+
+        .recent-news-text span {
+            font-size: 12px;
+            color: #b2b2b2;
+        }
+
+        .recent-news-item:hover .recent-news-text h6 {
+            color: #7fad39;
+        }
+
+        .tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tags-list a {
+            font-size: 13px;
+            color: #666666;
+            background: #f5f5f5;
+            padding: 6px 15px;
+            border-radius: 2px;
+        }
+
+        .tags-list a:hover {
+            background: #7fad39;
+            color: #ffffff;
+            transform: scale(1.2); 
+            transition: transform 0.5s;
+        }
+
+        .footer {
+            background: #f3f6fa;
+            padding-top: 70px;
+            padding-bottom: 40px;
+            width: 100%;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer-about {
+            width: 30%;
+        }
+
+        .footer-logo {
+            margin-bottom: 15px;
+            display: block;
+        }
+        .footer-logo img {
+        max-width: 100%;
+        height: auto; 
+        display: block;
+        } 
+
+        .footer-logo span {
+            color: #7fad39;
+        }
+
+        .footer-about ul li {
+            font-size: 14px;
+            color: #1c1c1c;
+        }
+
+        .footer-links {
+            width: 30%;
+        }
+
+        .footer-links h6 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .footer-links-group {
+            display: flex;
+            gap: 40px;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #1c1c1c;
+        }
+
+        .footer-links ul li:hover {
+            color: #7fad39;
+            transform: scale(1.2);
+            transition: transform 0.5s;
+        }
+
+        .footer-newsletter {
+            width: 35%;
+        }
+
+        .footer-newsletter h6 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .footer-newsletter p {
+            font-size: 14px;
+            color: #1c1c1c;
+            margin-bottom: 25px;
+        }
+
+        .newsletter-form {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .newsletter-form input {
+            width: 100%;
+            height: 46px;
+            padding-left: 20px;
+            font-size: 14px;
+            border: 1px solid #ededed;
+        }
+
+        .newsletter-form button {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            padding: 0 25px;
+            background: #7fad39;
+            color: #ffffff;
+            border: none;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background: #ffffff;
+            color: #1c1c1c;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+        }
+
+        .footer-social a:hover {
+            background: #7fad39;
+            color: #ffffff;
+            transform: scale(1.2); 
+            transition: transform 0.5s;
+        }
+
+        .blog-list-new {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 10px;
+        }
+        .blog-item-new {
+            width: calc(50% - 15px);
+            margin-bottom: 30px;
+        }
+        .blog-item-new__pic img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .blog-item-new__text {
+            padding-top: 15px;
+        }
+        .blog-item-ngay-dang {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 0;
+        }
+        .blog-item-ngay-dang li {
+            color: #b2b2b2;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .blog-item-new__text h5 {
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+        .blog-item-new__text h5 a {
+            color: #1c1c1c;
+            font-weight: 700;
+        }
+        .blog-item-new__text h5 a:hover {
+            color: #7fad39;
+        }
+        .blog-item-new__text p {
+            color: #6f6f6f;
+            font-size: 15px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        .blog-item-new-read-more {
+            display: inline-block;
+            padding: 10px 22px;
+            border: 1px solid #ebebeb;
+            border-radius: 50px;
+            color: #1c1c1c;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+        .blog-item-new-read-more i {
+            margin-left: 5px;
+        }
+        .blog-item-new-read-more:hover {
+            background-color: #7fad39;
+            color: #ffffff;
+            border-color: #7fad39;
+        }
+        .footer-links-group ul{
+            padding-left: 0px;
+        }
+        .footer-about ul{
+            padding-left: 0px;
+        }
+
+        @media (max-width: 991px) {
+            .footer-content{
+                flex-wrap: wrap;
+            }
+            .footer-links {
+                width: 50%;
+            }
+            .footer-about{
+                width: 50%;
+            }
+            .footer-newsletter{
+                width:100%;
+            }
+            .footer-newsletter{
+                margin: 40px 0;
+            }
+        }
+
+        /* --- CSS TIỆN ÍCH CHO DROPDOWN VÀ ĐIỀU HƯỚNG BÀI VIẾT --- */
+        .hidden {
+            display: none !important;
+        }
+        
+        .search-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid #e1e1e1;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            z-index: 999;
+            max-height: 280px;
+            overflow-y: auto;
+            margin-top: 5px;
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            border-bottom: 1px solid #f5f5f5;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-item:hover {
+            background: #f9f9f9;
+        }
+
+        .search-result-item img {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .search-result-item span {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1c1c1c;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* KHU VỰC THIẾT KẾ CỤM NÚT ĐIỀU HƯỚNG BÀI VIẾT CHUYÊN NGHIỆP */
+        .blog-pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px 0;
+        }
+
+        .pagination-btn {
+            background-color: #ffffff;
+            color: #1c1c1c;
+            border: 1px solid #ebebeb;
+            padding: 12px 28px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pagination-btn:hover {
+            background-color: var(--primary-color-hai);
+            color: #ffffff;
+            border-color: var(--primary-color-hai);
+        }
+    </style>
+</head>
+<body>
+    <header class ="header-hai">
+        <div class ="o1-hai"><a href = "hai.html"><img src = "https://preview.colorlib.com/theme/ogani/img/logo.png"></a></div>
+        <div class ="o2-hai">
+            <nav class = "menu-hai">
+                <ul>
+                    <li><a href ="hai.html">HOME</a></li>
+                    <li><a href ="dang.html">SHOP DETAILS</a></li>
+                    <li><a href ="v.html">BLOG</a></li>
+                    <li><a href ="a.html">CART</a></li>
+                </ul>
+            </nav>
+            <div class ="cart-hai"> 
+                <div class ="icon-hai">
+                    <a href ="#"><div class="icon1-hai"><i class="fa fa-heart"></i><span>0</span></div></a>
+                    <a href ="#"><div class="icon2-hai"><i class="fa fa-shopping-bag"></i><span>0</span></div></a>
+                </div>
+                <div class="cart-price-hai">item: <span><b>$0.00</b></span></div>
+            </div>
+        </div>
+    </header>
+    <section class="phan-khung-nen">
+        <div class="container">
+            <div class="khung-nen-text">
+                <h2>Blog</h2>
+                <span>Home <i class="fa-solid fa-minus"></i> Blog</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="phan-blog">
+        <div class="container">
+            <div class="blog-cuc-o-giua">
+                
+                <div class="sidebar">
+                    <div class="sidebar-tim-kiem">
+                        <form action="#">
+                            <input type="text" id="search-box" placeholder="Search..." autocomplete="off">
+                            <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            <div id="search-results-dropdown" class="search-dropdown hidden"></div>
+                        </form>
+                    </div>
+
+                    <div class="sidebar-danh-muc">
+                        <h4 class="sidebar-tieu-de">Categories</h4>
+                        <ul>
+                            <li><a href="#">Tất cả bài viết</a></li>
+                            <li><a href="#">Sức khỏe Xanh (20)</a></li>
+                            <li><a href="#">Dinh dưỡng & Thực đơn (5)</a></li>
+                            <li><a href="#">Lối sống Lành mạnh (9)</a></li>
+                            <li><a href="#">Khám phá & Trải nghiệm (10)</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-recent-news">
+                        <h4 class="sidebar-tieu-de">Recent News</h4>
+                        
+                        <a href="https://hewel.com.vn/tin-tuc/rau-giai-doc-gan.html" target="_blank" class="recent-news-item">
+                            <div class="recent-news-pic">
+                                <img src="https://preview.colorlib.com/theme/ogani/img/blog/sidebar/sr-1.jpg" alt="News 1">
+                            </div>
+                            <div class="recent-news-text">
+                                <h6> 9 loại rau củ bảo vệ gan</h6>
+                                <span>MAR 05, 2019</span>
+                            </div>
+                        </a>
+
+                        <a href="https://www.vinmec.com/vie/bai-viet/10-loi-khuyen-dinh-duong-hop-ly-vi" target="_blank" class="recent-news-item">
+                            <div class="recent-news-pic">
+                                <img src="https://preview.colorlib.com/theme/ogani/img/blog/sidebar/sr-2.jpg" alt="News 2">
+                            </div>
+                            <div class="recent-news-text">
+                                <h6>10 lời khuyên dinh dưỡng hợp lý</h6>
+                                <span>MAR 05, 2019</span>
+                            </div>
+                        </a>
+
+                        <a href="#https://thethaokimthanh.vn/suc-khoe-dinh-duong/nhung-nguyen-tac-khi-giam-can-bang-rau-cu-qua-d9007.htm" target="_blank" class="recent-news-item">
+                            <div class="recent-news-pic">
+                                <img src="https://preview.colorlib.com/theme/ogani/img/blog/sidebar/sr-3.jpg" alt="News 3">
+                            </div>
+                            <div class="recent-news-text">
+                                <h6>Những nguyên tắc khi giảm cân bằng rau củ quả</h6>
+                                <span>MAR 05, 2019</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="sidebar-tags">
+                        <h4 class="sidebar-tieu-de">Search By</h4>
+                        <div class="tags-list">
+                            <a href="#">Apple</a>
+                            <a href="#">Beauty</a>
+                            <a href="#">Vegetables</a>
+                            <a href="#">Fruit</a>
+                            <a href="#">Healthy Food</a>
+                            <a href="#">Lifestyle</a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="blog-content">
+                    <div class="blog-list-new">
+                        
+                        <!-- Bài viết 1 -->
+                        <div class="blog-item-new">
+                            <div class="blog-item-new__pic">
+                                <img src="https://channel.mediacdn.vn/2019/6/19/photo-1-15609273793071452348158.jpg" alt="Peas">
+                            </div>
+                            <div class="blog-item-new__text">
+                                <ul class="blog-item-ngay-dang">
+                                    <li><i class="fa-regular fa-calendar"></i> JUNE 19, 2019</li>
+                                    <li><i class="fa-regular fa-comment"></i> 99</li>
+                                </ul>
+                                <h5><a href="https://kenh14.vn/vong-quanh-the-gioi-ghe-tham-nhung-trang-trai-organic-sieu-xinh-20190619135942686.chn" target="_blank">Vòng quanh thế giới: Ghé thăm những trang trại Organic siêu xinh</a></h5>
+                                <p>Người ta yêu thích những trang trại Organic không chỉ vì nó đem đến nguồn thực phẩm tươi sạch, thuần khiết mà còn bởi khi bước chân vào nơi đó, ta luôn cảm thấy tâm hồn thư thái, bình yên trước khung cảnh rất đỗi nên thơ trong trẻo.</p>
+                                <a href="https://kenh14.vn/vong-quanh-the-gioi-ghe-tham-nhung-trang-trai-organic-sieu-xinh-20190619135942686.chn" target="_blank" class="blog-item-new-read-more">READ MORE <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Bài viết 2 -->
+                        <div class="blog-item-new">
+                            <div class="blog-item-new__pic">
+                                <img src="https://i1-giadinh.vnecdn.net/2019/07/23/629087757-w500-8629-1563852495.png?w=0&h=0&q=100&dpr=2&fit=crop&s=7g6rC2lveNh5LzZbCZPLmA" alt="Citrus Fruits">
+                            </div>
+                            <div class="blog-item-new__text">
+                                <ul class="blog-item-ngay-dang">
+                                    <li><i class="fa-regular fa-calendar"></i> JULY 23, 2019</li>
+                                    <li><i class="fa-regular fa-comment"></i> 32</li>
+                                </ul>
+                                <h5><a href="https://vnexpress.net/nhieu-nguoi-chuong-loi-song-organic-3956554.html" target="_blank">Nhiều người chuộng lối sống organic</a></h5>
+                                <p>Phong cách sống cân bằng, giúp khỏe mạnh về thể chất lẫn tinh thần như thực dưỡng, ăn uống sạch, yoga hay thiền định... được nhiều người quan tâm.</p>
+                                <a href="https://vnexpress.net/nhieu-nguoi-chuong-loi-song-organic-3956554.html" target="_blank" class="blog-item-new-read-more">READ MORE <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Bài viết 3 -->
+                        <div class="blog-item-new">
+                            <div class="blog-item-new__pic">
+                                <img src="https://i1-suckhoe.vnecdn.net/2022/06/02/huu-co-2605-1654162221.jpg?w=0&h=0&q=100&dpr=2&fit=crop&s=l2II19xEi4xpDpNKfzgHQw" alt="Drink">
+                            </div>
+                            <div class="blog-item-new__text">
+                                <ul class="blog-item-ngay-dang">
+                                    <li><i class="fa-regular fa-calendar"></i> JUNE 4, 2022</li>
+                                    <li><i class="fa-regular fa-comment"></i> 2</li>
+                                </ul>
+                                <h5><a href="https://vnexpress.net/thuc-pham-huu-co-co-giup-ngan-ngua-ung-thu-4471251.html" target="_blank">Thực phẩm hữu cơ có giúp ngăn ngừa ung thư</a></h5>
+                                <p>Ăn nhiều thực phẩm hữu cơ có thể giúp giảm nguy cơ mắc ung thư theo một nghiên cứu của Pháp.</p>
+                                <a href="https://vnexpress.net/thuc-pham-huu-co-co-giup-ngan-ngua-ung-thu-4471251.html" target="_blank" class="blog-item-new-read-more">READ MORE <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- Bài viết 4 -->
+                        <div class="blog-item-new">
+                            <div class="blog-item-new__pic">
+                                <img src="https://cdn.hstatic.net/200001060923/file/hinh_web_ha_long_233c3c4848a04114ac97f6dff1810f82_grande.png" alt="Vegetables">
+                            </div>
+                            <div class="blog-item-new__text">
+                                <ul class="blog-item-ngay-dang">
+                                    <li><i class="fa-regular fa-calendar"></i> OCTOBER 9, 2025</li>
+                                    <li><i class="fa-regular fa-comment"></i> 52</li>
+                                </ul>
+                                <h5><a href="https://www.organicahalong.vn/blogs/song-huu-co/14-thuc-don-huu-co-organic-don-gian-cho-hoi-doc-than-tu-cham-lay-m" target="_blank">14+ Thực đơn hữu cơ (Organic) Đơn giản cho hội độc thân "tự chăm lấy mình"</a></h5>
+                                <p>Bữa cơm hàng ngày cho hội độc thân không cần quá cầu kỳ, thế nhưng dinh dưỡng là yếu tố tất yếu phải được đảm bảo. Dù có một mình, đừng để cuộc sống trở nên xuề xòa. Hãy lên sẵn menu cho cả tuần để chăm sóc tốt cho sức khỏe của bản thân bằng những lựa chọn hữu cơ, an toàn nhé!</p>
+                                <a href="https://www.organicahalong.vn/blogs/song-huu-co/14-thuc-don-huu-co-organic-don-gian-cho-hoi-doc-than-tu-cham-lay-m" target="_blank" class="blog-item-new-read-more">READ MORE <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- BÀI VIẾT 5 (THÊM MỚI) -->
+                        <div class="blog-item-new">
+                            <div class="blog-item-new__pic">
+                                <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=500&q=80" alt="Juice">
+                            </div>
+                            <div class="blog-item-new__text">
+                                <ul class="blog-item-ngay-dang">
+                                    <li><i class="fa-regular fa-calendar"></i> JANUARY 15, 2026</li>
+                                    <li><i class="fa-regular fa-comment"></i> 18</li>
+                                </ul>
+                                <h5><a href="#" target="_blank">Lợi ích tuyệt vời của việc uống nước ép cần tây buổi sáng</a></h5>
+                                <p>Nước ép cần tây hữu cơ chứa một lượng lớn vi chất giúp thanh lọc gan, làm sạch đường ruột, hỗ trợ làm sáng mịn da từ sâu bên trong cơ thể một cách tự nhiên lành tính nhất.</p>
+                                <a href="#" target="_blank" class="blog-item-new-read-more">READ MORE <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- BÀI VIẾT 6 (THÊM MỚI) -->
+                        <div class="blog-item-new">
+                            <div class="blog-item-new__pic">
+                                <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=500&q=80" alt="Garden">
+                            </div>
+                            <div class="blog-item-new__text">
+                                <ul class="blog-item-ngay-dang">
+                                    <li><i class="fa-regular fa-calendar"></i> MAY 20, 2026</li>
+                                    <li><i class="fa-regular fa-comment"></i> 45</li>
+                                </ul>
+                                <h5><a href="#" target="_blank">Hướng dẫn tự làm vườn rau xanh hữu cơ ngay tại ban công nhỏ</a></h5>
+                                <p>Không cần những không gian vườn tược rộng lớn, bạn hoàn toàn có thể tự tay setup một hệ thống rau sạch tuần hoàn tại ban công để cung cấp rau củ xanh mát cho gia đình mỗi ngày.</p>
+                                <a href="#" target="_blank" class="blog-item-new-read-more">READ MORE <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- THÊM MỚI: Khu vực chứa cụm nút Quay lại và Hiện thêm bài viết -->
+                    <div class="blog-pagination">
+                        <button id="btn-prev" class="pagination-btn"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
+                        <button id="btn-next" class="pagination-btn">Hiện thêm bài viết <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                
+                <div class="footer-about">
+                    <a href="#" class="footer-logo"><img src="https://preview.colorlib.com/theme/ogani/img/logo.png" alt="Ogani Logo"></a>
+                    <ul>
+                        <li>Address: 1 Phan Đình Phùng Hà Nội</li>
+                        <li>Phone: 0918351408</li>
+                        <li>Email: sannm.ptit@gmail.com</li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h6>Liên kết hữu ích</h6>
+                    <div class="footer-links-group">
+                        <ul>
+                            <li><a href="#">Về chúng tôi</a></li>
+                            <li><a href="#">Về cửa hàng của chúng tôi</a></li>
+                            <li><a href="#">Mua sắm an toàn</a></li>
+                            <li><a href="#">Thông tin giao hàng</a></li>
+                            <li><a href="#">Chính sách bảo mật</a></li>
+                            <li><a href="#">Sơ đồ trang web của chúng tôi</a></li>
+                        </ul>
+                        <ul>
+                            <li><a href="#">Bạn là ai</a></li>
+                            <li><a href="#">Dịch vụ của chúng tôi</a></li>
+                            <li><a href="#">Projects</a></li>
+                            <li><a href="#">Liên hệ</a></li>
+                            <li><a href="#">Sự đổi mới</a></li>
+                            <li><a href="#">Lời chứng thực</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer-newsletter">
+                    <h6>Tham gia bản tin của chúng tôi ngay bây giờ</h6>
+                    <p>Nhận thông tin cập nhật qua E-mail về cửa hàng mới nhất của chúng tôi và các ưu đãi đặc biệt.</p>
+                    <form action="#" class="newsletter-form">
+                        <input type="text" placeholder="Enter your mail">
+                        <button type="submit">SUBSCRIBE</button>
+                    </form>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT ĐIỀU PHỐI ĐỒNG THỜI CẢ PHÂN TRANG VÀ LIVE SEARCH -->
+    <script>
+        function removeAccents(str) {
+            return str
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/đ/g, "d")
+                .replace(/Đ/g, "d");
+        }
+
+        const searchBox = document.getElementById('search-box');
+        const dropdown = document.getElementById('search-results-dropdown');
+        const blogItems = document.querySelectorAll('.blog-item-new');
+        const searchForm = document.querySelector('.sidebar-tim-kiem form');
+
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const paginationContainer = document.querySelector('.blog-pagination');
+
+        // --- CẤU HÌNH LOGIC CỬA SỔ TRƯỢT THEO Ý BẠN ---
+        let startIndex = 0;      // Vị trí bài viết đầu tiên đang hiển thị
+        const postsPerPage = 4;  // Mặc định luôn luôn chỉ hiển thị tối đa 4 bài trên màn hình
+        const slideStep = 2;     // Mỗi lần ấn nút tiến hoặc lùi 2 bài viết
+
+        // Hàm cập nhật trạng thái ẩn/hiện bài viết và các nút dựa vào startIndex
+        function updatePagination() {
+            // Nếu người dùng đang gõ tìm kiếm thì tạm ngưng áp dụng phân trang
+            if (searchBox.value.trim() !== '') return;
+
+            blogItems.forEach(function (item, index) {
+                // Kiểm tra xem bài viết có nằm trong khoảng cửa sổ trượt hay không
+                if (index >= startIndex && index < startIndex + postsPerPage) {
+                    item.classList.remove('hidden'); // Thuộc khoảng hiển thị -> Hiện lên
+                } else {
+                    item.classList.add('hidden');    // Ngoài khoảng hiển thị -> Ẩn đi
+                }
+            });
+
+            // Ẩn/Hiện nút "Quay lại" (Nếu đang ở đầu trang index 0 thì ẩn đi)
+            if (startIndex === 0) {
+                btnPrev.classList.add('hidden');
+            } else {
+                btnPrev.classList.remove('hidden');
+            }
+
+            // Ẩn/Hiện nút "Hiện thêm bài viết" (Nếu không còn đủ bài viết mới để dịch chuyển nữa thì ẩn đi)
+            if (startIndex + postsPerPage >= blogItems.length) {
+                btnNext.classList.add('hidden');
+            } else {
+                btnNext.classList.remove('hidden');
+            }
+        }
+
+        // Bắt sự kiện khi click nút "Hiện thêm bài viết"
+        btnNext.addEventListener('click', function() {
+            if (startIndex + postsPerPage < blogItems.length) {
+                startIndex += slideStep; // Tiến tới 2 bước (Ẩn 2 bài đầu, đẩy thêm 2 bài cuối lên)
+                updatePagination();
+            }
+        });
+
+        // Bắt sự kiện khi click nút "Quay lại"
+        btnPrev.addEventListener('click', function() {
+            if (startIndex - slideStep >= 0) {
+                startIndex -= slideStep; // Lùi lại 2 bước (Hiện lại 2 bài cũ phía trước)
+                updatePagination();
+            }
+        });
+
+        // Ngăn reload trang khi submit form tìm kiếm
+        if(searchForm) {
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+            });
+        }
+
+        // Xử lý sự kiện nhập dữ liệu vào ô search
+        searchBox.addEventListener('input', function (e) {
+            const keyword = removeAccents(e.target.value.toLowerCase().trim());
+            dropdown.innerHTML = '';
+
+            // NẾU Ô SEARCH TRỐNG: Hiện lại thanh điều hướng, chạy lại thuật toán phân trang 4 bài viết ban đầu
+            if (keyword === '') {
+                dropdown.classList.add('hidden');
+                paginationContainer.classList.remove('hidden'); 
+                updatePagination(); 
+                return;
+            }
+
+            // NẾU ĐANG GÕ SEARCH: Tạm thời ẩn cụm nút phân trang đi để không bị xung đột layout
+            paginationContainer.classList.add('hidden');
+
+            let hasResults = false;
+
+            blogItems.forEach(function (item, index) {
+                const titleLink = item.querySelector('.blog-item-new__text h5 a');
+                const imgElement = item.querySelector('.blog-item-new__pic img');
+                
+                if (!titleLink || !imgElement) return;
+
+                const titleText = titleLink.textContent;
+                const titleNormalized = removeAccents(titleText.toLowerCase());
+                const imgSrc = imgElement.src;
+
+                if (titleNormalized.includes(keyword)) {
+                    hasResults = true;
+
+                    const resultItem = document.createElement('div');
+                    resultItem.classList.add('search-result-item');
+                    resultItem.setAttribute('data-index', index); 
+                    resultItem.innerHTML = `
+                        <img src="${imgSrc}" alt="thumb">
+                        <span>${titleText}</span>
+                    `;
+
+                    resultItem.addEventListener('click', function () {
+                        const targetIndex = this.getAttribute('data-index');
+
+                        blogItems.forEach(function (blog, bIndex) {
+                            if (bIndex == targetIndex) {
+                                blog.classList.remove('hidden'); 
+                            } else {
+                                blog.classList.add('hidden');    
+                            }
+                        });
+
+                        searchBox.value = titleText;
+                        dropdown.classList.add('hidden');
+                    });
+
+                    dropdown.appendChild(resultItem);
+                }
+            });
+
+            if (hasResults) {
+                dropdown.classList.remove('hidden');
+            } else {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        // Đóng dropdown an toàn nếu người dùng click ra vùng trống ngoài ô tìm kiếm
+        document.addEventListener('click', function (e) {
+            if (!searchBox.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        // CHẠY KHỞI TẠO LẦN ĐẦU KHI TẢI TRANG (Mặc định hiện đúng 4 bài đầu)
+        updatePagination();
+        // TỰ ĐỘNG XÓA TRỐNG Ô TÌM KIẾM KHI NGƯỜI DÙNG CLICK QUAY LẠI ĐỂ TÌM BÀI KHÁC
+    searchBox.addEventListener('focus', function () { 
+    this.value = ''; // Xóa sạch toàn bộ chữ đang hiển thị ở dòng tìm kiếm
+    dropdown.innerHTML = ''; // Dọn sạch các kết quả gợi ý cũ trong khung
+    dropdown.classList.add('hidden'); // Ẩn luôn cái khung dropdown đi
+    
+    // Đưa giao diện lớn quay trở lại trạng thái phân trang 4 bài ban đầu
+    if (paginationContainer) {
+        paginationContainer.classList.remove('hidden');
+    }
+    updatePagination(); 
+});
+    </script>
+</body>
+</html>
